@@ -1,0 +1,627 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #4a90e2;
+    --primary-hover: #357abd;
+    --background-color: #f7f8fc;
+    --card-background: #ffffff;
+    --text-color: #333;
+    --subtle-text: #6c757d;
+    --border-color: #dee2e6;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+}
+
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    margin: 0;
+    color: var(--text-color);
+}
+
+.login-container, .register-container {
+    background: var(--card-background);
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.login-container h2, .register-container h2 {
+    margin-bottom: 30px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.login-container form input, .register-container form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.login-container form button, .register-container form button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.login-container form button:hover, .register-container form button:hover {
+    background-color: var(--primary-hover);
+}
+
+.login-container a, .register-container a {
+    display: block;
+    margin-top: 20px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+
+.navbar {
+    background-color: var(--card-background);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar-left, .navbar-center, .navbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-left {
+    justify-content: flex-start;
+}
+.navbar-center {
+    justify-content: center;
+    flex-grow: 1;
+}
+.navbar-right {
+    justify-content: flex-end;
+}
+
+.welcome-user {
+    font-weight: 600;
+    font-size: 1.1em;
+    color: var(--text-color);
+}
+
+.filter-controls, .nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#search-box, #category-filter {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    min-width: 180px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+#search-box:focus, #category-filter:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.25);
+}
+
+.nav-buttons button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+.nav-buttons button:hover {
+    transform: translateY(-1px);
+}
+.nav-buttons button:active {
+    transform: translateY(0);
+}
+
+.view-toggle-btn {
+    background-color: #f8f9fa;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+.view-toggle-btn:hover {
+    background-color: #e9ecef;
+}
+.view-toggle-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+.view-toggle-btn.active:hover {
+    background-color: var(--primary-hover);
+}
+
+.add-btn {
+    background-color: var(--success-color);
+    color: white;
+}
+.add-btn:hover {
+    background-color: #218838;
+}
+
+.logout-btn {
+    background-color: transparent;
+    color: var(--subtle-text);
+    padding: 8px;
+}
+.logout-btn:hover {
+    color: var(--danger-color);
+    background-color: #f8d7da;
+}
+
+.nav-buttons button:hover, .logout-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+.nav-buttons button:active, .logout-btn:active {
+    transform: translateY(0);
+}
+
+.view-toggle-btn.active {
+    background-color: var(--primary-hover);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.logout-form {
+    display: inline;
+}
+
+#main-content {
+    padding: 30px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.view-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.week-nav-btn {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.week-nav-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.side-nav {
+    font-size: 1.5em;
+    padding: 5px 15px;
+}
+
+.weekly-calendar-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.week-graph {
+    width: 100%;
+    max-width: 800px;
+}
+
+#task-list-container {
+    margin: 20px auto 0 auto;
+    max-width: 90%;
+}
+
+/* Weekly & Monthly Views */
+.week-graph, .month-grid {
+    display: grid;
+    gap: 0;
+    background: var(--card-background);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.week-graph {
+    grid-template-columns: repeat(7, 1fr);
+    grid-auto-rows: 1fr; 
+    align-items: stretch;
+    padding: 20px;
+    min-height: 20pc;
+}
+
+.month-grid {
+    grid-template-columns: repeat(7, 1fr);
+    padding: 10px;
+}
+
+.week-day-container {
+    text-align: center;
+    border-right: 1px solid var(--border-color);
+    padding: 10px 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+.week-day-container:last-child {
+    border-right: none;
+}
+
+.day-header {
+    font-weight: 600;
+    padding-bottom: 10px;
+    color: var(--subtle-text);
+}
+
+.week-day-container.selected-day {
+    background-color: #f1f5f9;
+}
+.week-day-container:hover {
+    background-color: #f1f5f9;
+}
+
+.day {
+    min-height: 110px;
+    position: relative;
+    border-top: 1px solid var(--border-color);
+    border-left: 1px solid var(--border-color);
+    padding: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.day:hover {
+    background-color: #f1f5f9;
+}
+.day .date {
+    font-size: 12px;
+    color: var(--subtle-text);
+}
+.day.today {
+    background-color: #e6f7ff;
+}
+.day.today .date {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.bar {
+    background: linear-gradient(to top, #a0c4ff, #c9deff);
+    width: 50%;
+    margin: auto auto 5px auto;
+    border-radius: 4px 4px 0 0;
+    transition: height 0.3s ease-out;
+}
+
+.day-bar {
+    background-color: #a0c4ff;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+    transition: height 0.3s ease-out;
+}
+.day .date {
+    position: relative;
+    z-index: 2;
+}
+
+#task-list {
+    margin-top: 30px;
+}
+
+.task-item {
+    background: var(--card-background);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-left: 5px solid var(--border-color);
+}
+.task-item.done {
+    opacity: 0.65;
+    border-left-color: var(--success-color);
+}
+.task-item.done .task-title-span {
+    text-decoration: line-through;
+}
+.task-info-container {
+    flex-grow: 1;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.task-title-span, .task-category-span, .task-description-span {
+    padding: 5px 10px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+
+.task-title-span {
+    font-weight: 600;
+    flex-basis: 30%;
+}
+.task-category-span {
+    flex-basis: 20%;
+    text-align: center;
+    font-style: italic;
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+.task-description-span {
+    flex-basis: 50%;
+    color: #495057;
+}
+
+
+/* Modal */
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: var(--card-background);
+    padding: 30px;
+    border: none;
+    width: 90%;
+    max-width: 1000px;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    font-weight: 700;
+}
+
+.modal-content p {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.modal-content p strong {
+    color: var(--subtle-text);
+    margin-right: 8px;
+}
+
+.modal-content button {
+    background-color: #f8f9fa;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 10px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.modal-content button:hover {
+    background-color: #e9ecef;
+    border-color: #adb5bd;
+}
+
+.modal-content button#delete-task-btn, .modal-content button#confirm-delete-btn {
+    background-color: var(--danger-color);
+    color: white;
+    border-color: var(--danger-color);
+}
+.modal-content button#delete-task-btn:hover, .modal-content button#confirm-delete-btn:hover {
+    background-color: #c82333;
+}
+
+.modal:not(.hidden) {
+    display: flex;
+}
+
+.close-btn {
+    color: var(--subtle-text);
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, color 0.2s;
+}
+.close-btn:hover {
+    color: var(--danger-color);
+    transform: scale(1.2);
+}
+
+#task-form {
+    margin: 0;
+    padding-top: 20px; /* This pushes the form content down below the button */
+}
+
+#task-form input, #task-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0 15px 0;
+    display: inline-block;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#task-form textarea {
+    resize: vertical;
+    max-height: 100px;    
+}
+
+#task-form input:focus, #task-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.25);
+}
+
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button {
+    transform: scaleY(-1);
+}
+
+#task-form button {
+    width: 100%;
+    background-color: var(--success-color);
+    color: white;
+    padding: 12px 20px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+#task-form button:hover {
+    background-color: #218838;
+}
+
+.error-message {
+    color: #721c24;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    margin: 10px 0px;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+/* User Menu Dropdown */
+.user-menu-container {
+    position: relative;
+    display: inline-block;
+}
+
+.welcome-user {
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.user-menu-container:hover .welcome-user, .welcome-user:focus {
+    background-color: #f1f5f9;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    background-color: var(--card-background);
+    min-width: 180px;
+    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+    z-index: 1001;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.user-menu-container:hover .user-dropdown, .welcome-user:focus + .user-dropdown {
+    display: block;
+}
+
+.user-dropdown a, .user-dropdown .logout-btn {
+    color: var(--text-color);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: flex; /* Changed to flex */
+    align-items: center; /* Vertically align icon and text */
+    gap: 10px; /* Space between icon and text */
+    text-align: left;
+    background: none;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.user-dropdown a:hover {
+    background-color: #f1f5f9;
+}
+
+.user-dropdown .logout-btn:hover {
+    background-color: #f8d7da;
+    color: var(--danger-color);
+}
+
+/* Account Settings Modal */
+.account-section {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+.account-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.account-section h4 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.danger-zone {
+    border-top: 2px solid var(--danger-color);
+    padding-top: 20px;
+}
+
+.danger-btn {
+    background-color: var(--danger-color) !important;
+    color: white !important;
+}
+.danger-btn:hover {
+    background-color: #c82333 !important;
+}
